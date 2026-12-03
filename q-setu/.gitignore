@@ -1,0 +1,28 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.DS_Store
+.venv/
+__pycache__/
+next-env.d.ts
+public/qsetu.js
+test-results/
+playwright-report/
+dist/
+.qsetu/
+.data/
+.source/
+.env
+.env.*
+!.env.example
+.lighthouseci/
+.data-offline/
+
+# Glitch-audit videos (large; regenerate with pnpm audit:glitch)
+docs/smooth/videos-*/
+
+# Lab route_check screenshots (regenerate with node tools/route_check.mjs)
+screenshots/lab/
+.data.bak-*/

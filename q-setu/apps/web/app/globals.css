@@ -1,0 +1,266 @@
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    @apply bg-base text-fg antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  body {
+    @apply font-sans text-body text-fg-2;
+  }
+  ::selection {
+    background: var(--line-strong);
+    color: var(--text);
+  }
+  :focus-visible {
+    outline: 1px solid var(--text);
+    outline-offset: 2px;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /*
+   * The only three gradients allowed on the site (enforced by lint:design):
+   * the panel spotlight, the accent hairline, and the globe atmosphere (a shader, not CSS).
+   */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      var(--line-strong),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity var(--dur-ui) var(--ease);
+  }
+  .spotlight:hover::before {
+    /* --line-strong is 14% white; at 0.43 the spotlight peaks at ~6%. */
+    opacity: 0.43;
+  }
+  .hairline-accent {
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+  /* Role hairline: a 1px divider between two role colours (set --from / --to, default KEM → SIG). */
+  .hairline-roles {
+    height: 1px;
+    background: linear-gradient(90deg, var(--from, var(--kem)), var(--to, var(--sig)));
+  }
+  /*
+   * Ambient tint: one soft radial glow behind a section's 3D object, in its role colour at 12%.
+   * Max 900px wide. The page background itself never changes.
+   */
+  .ambient {
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    left: 0;
+    top: 0;
+    width: 900px;
+    aspect-ratio: 1;
+    transform-origin: 0 0;
+    border-radius: 9999px;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--glow, var(--kem)) 12%, transparent),
+      transparent
+    );
+    transition: background var(--dur-reveal) var(--ease);
+  }
+  .glow-kem {
+    --glow: var(--kem);
+  }
+  .glow-sig {
+    --glow: var(--sig);
+  }
+  .glow-ok {
+    --glow: var(--ok);
+  }
+  .glow-warn {
+    --glow: var(--warn);
+  }
+  .glow-danger {
+    --glow: var(--danger);
+  }
+  /*
+   * Simple / Technical copy (the nav toggle sets html[data-copy-mode]). Simple is the default: no
+   * acronyms. Each pair of spans holds both versions; only one is ever shown or read aloud.
+   */
+  html:not([data-copy-mode="technical"]) [data-copy="technical"],
+  html[data-copy-mode="technical"] [data-copy="simple"] {
+    display: none;
+  }
+  /*
+   * 3D posters: shown until a scene's first frame (then crossfaded out), and again while the GL
+   * context is lost. The "Restoring" note only shows in that second case.
+   */
+  [data-ready] > [data-gl-poster] {
+    opacity: 0;
+  }
+  html[data-gl-lost] [data-gl-poster] {
+    opacity: 1;
+  }
+  [data-gl-lost-note] {
+    display: none;
+  }
+  html[data-gl-lost] [data-gl-lost-note] {
+    display: inline;
+  }
+  /* A button whose async step is running: dimmed, with a thin sweeping bar along its bottom edge. */
+  button[aria-busy="true"] {
+    opacity: 0.7;
+  }
+  button[aria-busy="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: currentColor;
+    transform-origin: left;
+    animation: busy-bar 900ms var(--ease) infinite;
+  }
+  @keyframes busy-bar {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  /* Lenis (lib/client/scroll) */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+  /* Settled async buttons: a 1.2 s outline in the result's colour. */
+  button[data-state="done"] {
+    outline: 1px solid var(--ok);
+    outline-offset: 2px;
+  }
+  button[data-state="error"] {
+    outline: 1px solid var(--danger);
+    outline-offset: 2px;
+  }
+  [data-magnetic] {
+    transition-property: transform, opacity, background-color, border-color;
+    transition-duration: var(--dur-hover);
+    transition-timing-function: var(--ease);
+  }
+  /*
+   * Press: buttons scale to 0.97 (the independent `scale` property, so it composes with the magnetic
+   * pull's transform) and a ripple in the button's role colour (data-ripple, default KEM) spreads
+   * from the pointer.
+   */
+  [data-pressed] {
+    scale: 0.97;
+  }
+  button,
+  [data-magnetic] {
+    transition-property: transform, scale, opacity, background-color, border-color, color;
+  }
+  .ripple {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: var(--ripple, var(--kem));
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(0);
+    animation: ripple var(--dur-reveal) var(--ease) forwards;
+  }
+  @keyframes ripple {
+    to {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+    }
+  }
+  /* Cards that tilt towards the cursor (Interactions sets the transform with a spring). */
+  [data-tilt] {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  /* A primary button's one-time shimmer: a solid, skewed band of --bg sweeps across once. */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 24px;
+    background: var(--bg);
+    opacity: 0.12;
+    transform: translateX(-48px) skewX(-20deg);
+    /* No fill: when the sweep ends the band snaps back off-screen to the left. */
+    animation: shimmer var(--dur-reveal) var(--ease) 1;
+    pointer-events: none;
+  }
+  @keyframes shimmer {
+    to {
+      transform: translateX(640px) skewX(-20deg);
+    }
+  }
+  /* Presenter mode (?present=1): type 15% larger, no nav links, footer or command hints. */
+  [data-present] {
+    --type-scale: 1.15;
+  }
+  [data-present] header[data-chrome] nav,
+  [data-present] header[data-chrome] [aria-label="Open command menu"],
+  [data-present] footer {
+    display: none;
+  }
+  /* ⌘K menu (cmdk renders its own elements; style them with tokens). */
+  .cmdk-group [cmdk-group-heading] {
+    padding: 8px 12px 4px;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .cmdk-item {
+    display: flex;
+    height: 40px;
+    align-items: center;
+    border-radius: 6px;
+    padding: 0 12px;
+    font-size: 14px;
+    color: var(--text-2);
+    cursor: pointer;
+  }
+  .cmdk-item[data-selected="true"] {
+    background: var(--line);
+    color: var(--text);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

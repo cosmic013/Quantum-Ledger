@@ -1,0 +1,34 @@
+{
+  "_about": "Public Indian domains for the India Quantum Readiness Index, by sector. Only the public TLS handshake on port 443 is read (version, key-exchange group, certificate key). Results are published as sector aggregates only.",
+  "sectors": {
+    "banking": [
+      "onlinesbi.sbi",
+      "www.sbi.co.in",
+      "www.hdfcbank.com",
+      "www.icicibank.com",
+      "www.axisbank.com",
+      "www.kotak.com",
+      "www.pnbindia.in",
+      "www.bankofbaroda.in",
+      "www.canarabank.com",
+      "www.unionbankofindia.co.in",
+      "www.bankofindia.co.in",
+      "www.indianbank.in",
+      "www.centralbankofindia.co.in",
+      "www.iob.in",
+      "www.ucobank.com",
+      "bankofmaharashtra.in",
+      "punjabandsindbank.co.in",
+      "www.idbibank.in",
+      "www.yesbank.in",
+      "www.indusind.com",
+      "www.federalbank.co.in",
+      "www.idfcfirstbank.com",
+      "www.rblbank.com",
+      "bandhanbank.com",
+      "www.au.bank.in",
+      "www.npci.org.in",
+      "www.rbi.org.in"
+    ]
+  }
+}

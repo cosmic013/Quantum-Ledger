@@ -1,0 +1,39 @@
+{
+  "name": "India Quantum Readiness Index",
+  "startedAt": "2026-10-12T09:00:08.904Z",
+  "finishedAt": "2026-10-12T09:05:24.308Z",
+  "method": "One TLS handshake per domain to port 443, offering X25519MLKEM768 first, then X25519, P-256 and P-384; one domain every 2 s. Recorded: TLS version, negotiated key-exchange group, certificate key type.",
+  "client": "Node 24.21.0, OpenSSL 3.5.8",
+  "sectors": {
+    "banking": {
+      "targets": 27,
+      "reachable": 23,
+      "hybridPq": 13,
+      "tls13": 21,
+      "tls12OrOlder": 2,
+      "rsa2048": 19,
+      "rsaAny": 19,
+      "ecdsa": 4,
+      "groups": {
+        "X25519": 5,
+        "X25519MLKEM768": 13,
+        "prime256v1": 5
+      }
+    }
+  },
+  "all": {
+    "targets": 27,
+    "reachable": 23,
+    "hybridPq": 13,
+    "tls13": 21,
+    "tls12OrOlder": 2,
+    "rsa2048": 19,
+    "rsaAny": 19,
+    "ecdsa": 4,
+    "groups": {
+      "X25519": 5,
+      "X25519MLKEM768": 13,
+      "prime256v1": 5
+    }
+  }
+}

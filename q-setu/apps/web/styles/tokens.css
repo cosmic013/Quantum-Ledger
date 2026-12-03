@@ -1,0 +1,66 @@
+/*
+ * QuantumLedger design tokens: the only colour, motion and depth values allowed anywhere in apps/web.
+ * Enforced by `pnpm lint:design`. Tailwind maps these names in tailwind.config.ts.
+ */
+:root {
+  /* colour (dark only) */
+  --bg: #08090a;
+  --bg-raised: #0f1012;
+  --bg-inset: #050506;
+  --bg-nav: rgba(
+    8,
+    9,
+    10,
+    0.94
+  ); /* opaque enough to need no blur (blur repaints on every scroll frame) */
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  /* HUD glass: the diagnostics panels around the stage. Tinted, not blurred: the panels move and sit
+     over a live canvas, where a backdrop blur would be recomputed every frame. */
+  --glass: rgba(15, 16, 18, 0.78);
+  --text: #f7f8f8;
+  --text-2: #a1a4ab;
+  --text-3: #797d84; /* 4.6:1 on --bg-raised, 4.8:1 on --bg (WCAG AA for small text) */
+  --accent: #3de0ff; /* protected */
+  --warn: #ff9933; /* vulnerable / classical / India */
+
+  /* crypto roles: colour encodes meaning, learnt once, read everywhere */
+  --kem: #3de0ff; /* encryption (ML-KEM): arcs, sealed packets, "encrypted" */
+  --sig: #8b9dff; /* signatures (ML-DSA): signature rings, ledger links, "signed" */
+  --ok: #3ddc97; /* verified / protected: ✓, protected nodes, success */
+  --danger: #ff5c5c; /* attack / tampered: rejected packets, broken ledger entry */
+
+  /* motion: fast. Hover 120 ms, UI 220 ms, reveals 450 ms. */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* A spring (stiffness 400, damping 30, mass 1: ζ = 0.75, ~3% overshoot), sampled into linear(). */
+  --ease-spring: linear(
+    0,
+    0.031,
+    0.108,
+    0.212,
+    0.328,
+    0.444,
+    0.555,
+    0.655,
+    0.742,
+    0.815,
+    0.875,
+    0.923,
+    0.959,
+    0.986,
+    1.005,
+    1.017,
+    1.024,
+    1.028,
+    1.028,
+    1.027,
+    1.025,
+    1.022,
+    1.018,
+    1.015,
+    1
+  );
+  --dur-hover: 120ms;
+  --dur-ui: 220ms;
+  --dur-reveal: 450ms;
+}
